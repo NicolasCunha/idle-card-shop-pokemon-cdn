@@ -1,6 +1,6 @@
 # Idle Card Shop: Pokémon collections
 
-Card collections for [Idle Card Shop](https://github.com/NicolasCunha/idle-card-shop-game), served as release assets. The game reads the latest release's `catalog.json` and downloads the collections the player picks.
+Card collections for [Idle Card Shop](https://github.com/NicolasCunha/idle-card-shop-core), served as release assets. The game reads the latest release's `catalog.json` and downloads the collections the player picks.
 
 ## Layout
 
