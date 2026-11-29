@@ -1,0 +1,36 @@
+name: Collection release
+
+# Builds one zip per collection (tools/make_collection_pack.py) and
+# catalog.json, and publishes them as release v<version>. The game reads the
+# latest release's catalog.json to list and download collections.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Publish a release with this version (e.g. 1); empty builds only"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build packs and catalog
+        run: python3 tools/build_release.py "${{ inputs.release || 'dev' }}" dist
+      - name: Release
+        if: ${{ inputs.release != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${{ inputs.release }}" dist/*.zip dist/catalog.json \
+            --target "$GITHUB_SHA" --title "Pokémon collections v${{ inputs.release }}" \
+            --notes "$(python3 -c "import json;c=json.load(open('dist/catalog.json'));print('%d collections.' % len(c['collections']))")"
