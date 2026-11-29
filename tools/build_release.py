@@ -20,11 +20,11 @@ for i, f in enumerate(order):
         sys.exit("%s: %s%s" % (f, r.stdout, r.stderr))
     info = json.loads(r.stdout.strip().splitlines()[-1])
     raw = json.load(open(f, encoding="utf-8"))
-    items.append({"id": info["id"], "name": info["name"], "releaseYear": raw.get("releaseYear"), "order": i,
+    items.append({"id": info["id"], "name": info["name"], "releaseDate": raw.get("releaseDate"), "releaseYear": raw.get("releaseYear"), "order": i,
                   "cards": len(raw.get("cards", [])), "file": info["file"], "size": info["size"], "sha256": info["sha256"]})
     print(info["file"], info["size"])
 catalog = {"format": 1, "version": version,
-           "source": {"id": "pokemon", "name": "Pokémon", "game": "pokemon"},
+           "source": json.load(open("source.json", encoding="utf-8")),
            "collections": items}
 json.dump(catalog, open(os.path.join(out, "catalog.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("catalog: %d collections" % len(items))
